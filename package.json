@@ -1,0 +1,38 @@
+{
+  "name": "inference-image-preprocessing-batch-validator",
+  "version": "1.0.0",
+  "description": "Dynamic-batch image preprocessing validator: per-request resize/crop geometry, shared batch padding, request-scoped cache ownership, cancellation/partial-failure reports and recovery actions. No real vision model or image decoder is invoked.",
+  "type": "module",
+  "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "pp-validate": "src/cli.js"
+  },
+  "scripts": {
+    "test": "node --test --test-timeout=120000",
+    "test:unit": "node --test --test-timeout=30000 test/geometry.test.js test/tensor-cache-keys.test.js test/mixed-sizes.test.js test/multitenant.test.js test/cancellation-partial.test.js test/validator-recovery.test.js test/scenarios.test.js",
+    "test:runtime": "node --test --test-timeout=60000 test/kernel-parity.test.js test/dynamic-batcher.test.js test/performance-gates.test.js",
+    "acceptance": "node src/acceptance.js",
+    "acceptance:fast": "node src/acceptance.js --fast",
+    "demo": "node examples/demo.js",
+    "validate:happy": "node src/cli.js examples/scenario.json",
+    "validate:aspect-leak": "node src/cli.js examples/aspect-leak-scenario.json",
+    "validate:cache-pollution": "node src/cli.js examples/cache-pollution-scenario.json"
+  },
+  "engines": {
+    "node": ">=24.16.0"
+  },
+  "keywords": [
+    "image-preprocessing",
+    "dynamic-batching",
+    "aspect-ratio",
+    "cache-ownership",
+    "multi-tenant",
+    "node-test",
+    "validator"
+  ],
+  "license": "MIT"
+}

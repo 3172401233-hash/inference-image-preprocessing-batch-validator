@@ -1,0 +1,26 @@
+{
+  "name": "batch-scoped-cache-pollution",
+  "padding": { "align": "center", "value": 0 },
+  "cacheKey": "batch",
+  "planner": "correct",
+  "collisionPolicy": "serve",
+  "failureEvents": [],
+  "batch": {
+    "batchId": "demo-batch-key",
+    "requests": [
+      {
+        "requestId": "tenant-a-first",
+        "tenantId": "tenant-alpha",
+        "image": { "imageId": "img-alpha-128x96", "width": 128, "height": 96, "channels": 3 },
+        "resize": { "strategy": "fit", "target": { "width": 64, "height": 64 } }
+      },
+      {
+        "requestId": "tenant-b-second",
+        "tenantId": "tenant-beta",
+        "image": { "imageId": "img-beta-96x128", "width": 96, "height": 128, "channels": 3 },
+        "resize": { "strategy": "fit", "target": { "width": 64, "height": 64 } }
+      }
+    ]
+  },
+  "executeRecovery": true
+}

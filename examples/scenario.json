@@ -1,0 +1,59 @@
+{
+  "name": "mixed-sizes-multitenant-with-partial-failure",
+  "padding": { "align": "center", "value": 0 },
+  "cacheKey": "request",
+  "planner": "correct",
+  "collisionPolicy": "reject",
+  "failureEvents": [
+    {
+      "requestId": "gamma-stretch",
+      "stage": "resize",
+      "code": "SIMULATED_RESIZE_FAULT",
+      "message": "scripted failure event: resize stage failed for gamma-stretch"
+    }
+  ],
+  "batch": {
+    "batchId": "demo-mixed-001",
+    "requests": [
+      {
+        "requestId": "alpha-landscape-min",
+        "tenantId": "tenant-alpha",
+        "image": { "imageId": "img-landscape-1920x1080", "width": 1920, "height": 1080, "channels": 3 },
+        "resize": {
+          "strategy": "min_edge",
+          "shortSide": 256,
+          "crop": { "mode": "center", "size": { "width": 224, "height": 224 } }
+        }
+      },
+      {
+        "requestId": "alpha-square-fit",
+        "tenantId": "tenant-alpha",
+        "image": { "imageId": "img-square-512", "width": 512, "height": 512, "channels": 3 },
+        "resize": { "strategy": "fit", "target": { "width": 224, "height": 224 } }
+      },
+      {
+        "requestId": "beta-portrait-min",
+        "tenantId": "tenant-beta",
+        "image": { "imageId": "img-portrait-1080x1920", "width": 1080, "height": 1920, "channels": 3 },
+        "resize": {
+          "strategy": "min_edge",
+          "shortSide": 256,
+          "crop": { "mode": "center", "size": { "width": 224, "height": 224 } }
+        }
+      },
+      {
+        "requestId": "beta-4x3-fit",
+        "tenantId": "tenant-beta",
+        "image": { "imageId": "img-4x3-800x600", "width": 800, "height": 600, "channels": 3 },
+        "resize": { "strategy": "fit", "target": { "width": 224, "height": 224 } }
+      },
+      {
+        "requestId": "gamma-stretch",
+        "tenantId": "tenant-gamma",
+        "image": { "imageId": "img-small-320x240", "width": 320, "height": 240, "channels": 3 },
+        "resize": { "strategy": "stretch", "target": { "width": 160, "height": 120 } }
+      }
+    ]
+  },
+  "executeRecovery": true
+}

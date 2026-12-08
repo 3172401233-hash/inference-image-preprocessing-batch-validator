@@ -1,0 +1,248 @@
+{
+  "schema": "image-preprocessing-acceptance/v1",
+  "uid": "69617",
+  "startedAt": "2026-12-08T17:13:42.611Z",
+  "finishedAt": "2026-12-08T17:13:58.404Z",
+  "profile": "full",
+  "node": "v24.16.0",
+  "platform": "linux",
+  "config": {
+    "loadRequests": 240,
+    "tenantCount": 8,
+    "throughputN": 240,
+    "throughputRounds": 5,
+    "warmupRounds": 2,
+    "workers": 3,
+    "p99NormalCount": 128,
+    "p99BatchSize": 16,
+    "p99Inflight": 4,
+    "p99Repetitions": 2,
+    "adversary": {
+      "heavyCount": 24,
+      "slowCount": 8,
+      "cancelCount": 16
+    },
+    "leakStormA": 160,
+    "leakStormB": 160,
+    "memoryN": 240
+  },
+  "thresholds": {
+    "throughputSpeedupMin": 1.1,
+    "memoryRatioMax": 1.5,
+    "p99RatioMax": 2,
+    "normalSuccessRateMin": 1,
+    "leakIdleRequired": true,
+    "correctnessMismatchesMax": 0,
+    "wrongSizesMax": 0,
+    "cachePollutionMax": 0
+  },
+  "gates": [
+    {
+      "name": "correctness-isolation",
+      "passed": true,
+      "thresholds": {
+        "throughputSpeedupMin": 1.1,
+        "memoryRatioMax": 1.5,
+        "p99RatioMax": 2,
+        "normalSuccessRateMin": 1,
+        "leakIdleRequired": true,
+        "correctnessMismatchesMax": 0,
+        "wrongSizesMax": 0,
+        "cachePollutionMax": 0
+      },
+      "metrics": {
+        "requests": 240,
+        "fulfilled": 240,
+        "elapsedMs": 906.4,
+        "mismatches": [],
+        "mismatchCount": 0,
+        "wrongSizeCount": 0,
+        "cachePollutionCount": 0,
+        "cacheSize": 240,
+        "windows": 15,
+        "tenants": 8,
+        "negativeControlDetected": true,
+        "negativePollutionFindings": 40
+      }
+    },
+    {
+      "name": "cancellation-leak",
+      "passed": true,
+      "thresholds": {
+        "registryIdle": true,
+        "unhandledRejections": 0,
+        "cachePoisoned": 0
+      },
+      "metrics": {
+        "stormAPreAborted": 160,
+        "stormACacheSize": 0,
+        "stormBRequests": 160,
+        "stormBFulfilled": 0,
+        "stormBCanceled": 160,
+        "stormBCacheSize": 0,
+        "stormCRequests": 48,
+        "stormCFulfilled": 0,
+        "stormCCanceled": 48,
+        "pool": {
+          "name": "kernel-worker-pool",
+          "size": 2,
+          "activeJobs": 0,
+          "queuedJobs": 0,
+          "completedJobs": 0,
+          "failedJobs": 0,
+          "closed": true
+        },
+        "registry": {
+          "name": "accept-leak",
+          "activeOps": 0,
+          "activeWorkerJobs": 0,
+          "activeTimers": 0,
+          "opsTotal": 45,
+          "timersCreated": 167,
+          "idle": true
+        },
+        "pendingTimers": 0,
+        "unhandledRejections": 0,
+        "findings": []
+      }
+    },
+    {
+      "name": "p99-fairness",
+      "passed": true,
+      "thresholds": {
+        "p99RatioMax": 2,
+        "normalSuccessRateMin": 1
+      },
+      "metrics": {
+        "normalRequests": 128,
+        "repetitions": 2,
+        "baseline": {
+          "stats": {
+            "count": 128,
+            "p50": 196.15929600000072,
+            "p95": 349.64921200000026,
+            "p99": 349.75888699999996,
+            "max": 349.7601990000003,
+            "mean": 258.39744657031247
+          },
+          "normalFulfilled": 128,
+          "wallMs": 350.5780329999998,
+          "adversaryStatuses": {
+            "heavy": 0,
+            "slow": 0,
+            "cancel": 0,
+            "other": 0
+          }
+        },
+        "mixed": {
+          "stats": {
+            "count": 128,
+            "p50": 216.06891799999994,
+            "p95": 578.1523520000001,
+            "p99": 715.611218,
+            "max": 715.611919,
+            "mean": 370.5369879687501
+          },
+          "normalFulfilled": 128,
+          "wallMs": 716.8854970000002,
+          "adversaryStatuses": {
+            "heavy": 24,
+            "slow": 8,
+            "cancel": 16,
+            "other": 0
+          }
+        },
+        "baselineP99Ms": 517.8,
+        "mixedP99Ms": 837.2,
+        "baselineP99Runs": [
+          685.9,
+          349.8
+        ],
+        "mixedP99Runs": [
+          958.7,
+          715.6
+        ],
+        "p99Ratio": 1.62
+      }
+    },
+    {
+      "name": "throughput-batch-vs-per-request",
+      "passed": true,
+      "thresholds": {
+        "speedupMin": 1.1
+      },
+      "metrics": {
+        "requests": 240,
+        "workers": 3,
+        "rounds": 5,
+        "perRequestMsMedian": 592.4,
+        "batchMsMedian": 333.5,
+        "perRequestTimesMs": [
+          558.2,
+          558.3,
+          592.4,
+          665.6,
+          663.7
+        ],
+        "batchTimesMs": [
+          333.5,
+          327.2,
+          383.7,
+          322.7,
+          444.9
+        ],
+        "speedup": 1.776,
+        "throughputPerRequestRps": 405.2,
+        "throughputBatchRps": 719.7,
+        "pool": {
+          "name": "kernel-worker-pool",
+          "size": 3,
+          "activeJobs": 0,
+          "queuedJobs": 0,
+          "completedJobs": 1680,
+          "failedJobs": 0,
+          "closed": true
+        }
+      }
+    },
+    {
+      "name": "peak-memory",
+      "passed": true,
+      "thresholds": {
+        "ratioMax": 1.5
+      },
+      "metrics": {
+        "perRequest": {
+          "mode": "per-request",
+          "n": 240,
+          "workers": 3,
+          "elapsedMs": 1522.643288,
+          "retainedItems": 240,
+          "rssBeforeMB": 52.34375,
+          "rssAfterMB": 305.24609375,
+          "peakRssMB": 305.77734375,
+          "sampledPeakRssMB": 305.24609375
+        },
+        "batch": {
+          "mode": "batch",
+          "n": 240,
+          "workers": 3,
+          "elapsedMs": 904.599827,
+          "retainedItems": 240,
+          "rssBeforeMB": 52.28515625,
+          "rssAfterMB": 354.64453125,
+          "peakRssMB": 371.70703125,
+          "sampledPeakRssMB": 371.70703125
+        },
+        "peakRssRatio": 1.216
+      }
+    }
+  ],
+  "errors": [],
+  "passed": true,
+  "correctnessSummary": {
+    "wrongSizes": 0,
+    "cachePollution": 0,
+    "mismatchCount": 0
+  }
+}
